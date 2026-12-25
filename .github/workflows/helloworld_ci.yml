@@ -12,9 +12,9 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Cache conda environment
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       env:
         # Increase this value to reset cache if etc/example-environment.yml has not changed
         CACHE_NUMBER: 0
@@ -24,7 +24,7 @@ jobs:
           ${{ runner.os }}-conda-${{ env.CACHE_NUMBER }}-${{
           hashFiles('conda_env.yml') }}
 
-    - uses: actions/setup-python@v5
+    - uses: actions/setup-python@v7
       with:
         python-version: '3.10'
     - name: Get Date
@@ -33,7 +33,7 @@ jobs:
       shell: bash
 
     - name: Install Anaconda
-      uses: conda-incubator/setup-miniconda@v3
+      uses: conda-incubator/setup-miniconda@v4
       with:
         activate-environment: hello_3D_world_env
         environment-file: conda_env.yml
